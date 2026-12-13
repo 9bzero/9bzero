@@ -8,12 +8,12 @@ tests, and maintainable code.
 
 ## Selected work
 
-- **[algo-vis](https://github.com/9bzero/algo-vis)** — Interactive pathfinding and sorting visualizer covering A*, Dijkstra, BFS, DFS, and common sorting algorithms.
 - **[saudi-utils](https://github.com/9bzero/saudi-utils)** — Zero-dependency TypeScript utilities for Saudi format validation and formatting: IBAN, mobile numbers, CR/VAT formats, Hijri dates, Arabic numerals, and SAR currency.
+- **[rtl-check](https://github.com/9bzero/rtl-check)** — Zero-dependency TypeScript library, CLI, and playground for checking Arabic/BiDi text and CSS RTL problems before they ship.
+- **[clipcheck](https://github.com/9bzero/clipcheck)** — Local pre-publish checks for TikTok, Reels, and Shorts clips using ffmpeg/ffprobe: dimensions, loudness, silence, black frames, and safe-zone text placement, each with a concrete fix.
+- **[algo-vis](https://github.com/9bzero/algo-vis)** — Interactive pathfinding and sorting visualizer covering A*, Dijkstra, BFS, DFS, and common sorting algorithms.
 - **[task-manager](https://github.com/9bzero/task-manager)** — Full-stack task management app built with React, Express, SQLite, and Zod validation.
-- **[kanban-board](https://github.com/9bzero/kanban-board)** — Drag-and-drop Kanban board with priorities and local persistence.
-- **[api-tester](https://github.com/9bzero/api-tester)** — Browser-based HTTP client for sending requests and inspecting responses.
-- **[markdown-editor](https://github.com/9bzero/markdown-editor)** — Live Markdown editor with split-pane preview and sanitized HTML output.
+- **[env-check](https://github.com/9bzero/env-check)** — Zero-dependency CLI and library that validates `.env` against `.env.example`, catching missing, malformed, or placeholder configuration — reports key names only, never values.
 
 ## Focus
 
