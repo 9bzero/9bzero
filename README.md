@@ -10,6 +10,17 @@ the wrong passages. I build the small, tested, local-first tools that
 catch those failures before your users do — with Arabic and RTL treated
 as first-class inputs, not a locale added at the end.
 
+## Start here
+
+| If you are building… | Start with | Try it |
+|---|---|---|
+| Arabic prompts for an LLM | [arabic-prompt-check](https://github.com/9bzero/arabic-prompt-check) | [Playground](https://9bzero.github.io/arabic-prompt-check/) |
+| Structured model output | [ai-output-validator](https://github.com/9bzero/ai-output-validator) | [Playground](https://9bzero.github.io/ai-output-validator/) |
+| Retrieval / RAG | [rag-eval-lite](https://github.com/9bzero/rag-eval-lite) | [Playground](https://9bzero.github.io/rag-eval-lite/) |
+| Arabic interfaces | [rtl-check](https://github.com/9bzero/rtl-check) | [Playground](https://9bzero.github.io/rtl-check/) |
+
+Every tool is local-first, tested in CI, and documented with runnable examples and explicit limits.
+
 ## Selected work
 
 - **[arabic-prompt-check](https://github.com/9bzero/arabic-prompt-check)** —
