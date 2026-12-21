@@ -1,7 +1,7 @@
 # s
 
-**Building AI developer tools for Arabic — prompt checks, output
-validation, and lightweight RAG evaluation.**
+**Building AI developer tools for Arabic — prompt regression, trace
+redaction, chunking, output validation, and RAG evaluation.**
 
 AI features fail in boring, checkable ways: an Arabic prompt whose
 direction and numerals break before it reaches the model, structured
@@ -14,6 +14,9 @@ as first-class inputs, not a locale added at the end.
 
 | If you are building… | Start with | Try it |
 |---|---|---|
+| Prompt changes that must not regress | [prompt-regression](https://github.com/9bzero/prompt-regression) | [Playground](https://9bzero.github.io/prompt-regression/) |
+| LLM traces with secrets or PII | [llm-trace-redactor](https://github.com/9bzero/llm-trace-redactor) | [Playground](https://9bzero.github.io/llm-trace-redactor/) |
+| Arabic documents for RAG | [arabic-chunker](https://github.com/9bzero/arabic-chunker) | [Playground](https://9bzero.github.io/arabic-chunker/) |
 | Arabic prompts for an LLM | [arabic-prompt-check](https://github.com/9bzero/arabic-prompt-check) | [Playground](https://9bzero.github.io/arabic-prompt-check/) |
 | Structured model output | [ai-output-validator](https://github.com/9bzero/ai-output-validator) | [Playground](https://9bzero.github.io/ai-output-validator/) |
 | Retrieval / RAG | [rag-eval-lite](https://github.com/9bzero/rag-eval-lite) | [Playground](https://9bzero.github.io/rag-eval-lite/) |
@@ -23,6 +26,16 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
 
 ## Selected work
 
+- **[prompt-regression](https://github.com/9bzero/prompt-regression)** —
+  Snapshot assertions, weighted scoring, and diffs for LLM outputs, so a
+  prompt or model change that quietly makes answers worse fails in CI —
+  Arabic-aware, local-first, zero dependencies.
+- **[llm-trace-redactor](https://github.com/9bzero/llm-trace-redactor)** —
+  Redacts secrets and PII from LLM traces (JSON, JSONL, text) locally while
+  preserving structure, so traces can be shared, logged, and debugged safely.
+- **[arabic-chunker](https://github.com/9bzero/arabic-chunker)** —
+  Arabic-aware chunking for RAG: headings, sentences, overlap, and metadata
+  that respect Arabic text instead of splitting it like English.
 - **[arabic-prompt-check](https://github.com/9bzero/arabic-prompt-check)** —
   Checks Arabic prompts before they reach the model: paragraph direction,
   BiDi control characters, mixed numeral systems, unisolated URLs, code,
@@ -35,19 +48,6 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
   local evaluation for retrieval pipelines: run a question set against
   your retriever and see hit rate and ranking quality without standing up
   a heavyweight eval platform.
-- **[rtl-check](https://github.com/9bzero/rtl-check)** — Zero-dependency
-  TypeScript library, CLI, and playground that flag Arabic/BiDi problems
-  in text and CSS before they ship: wrong direction, misplaced
-  punctuation, mixed numerals, and physical CSS properties that should
-  be logical.
-- **[clipcheck](https://github.com/9bzero/clipcheck)** — Local pre-publish
-  checks for TikTok, Reels, and Shorts clips — dimensions, loudness,
-  silence, black frames, hook window, safe zones — each finding paired
-  with a concrete fix. Runs entirely on your machine.
-- **[env-check](https://github.com/9bzero/env-check)** — Validates `.env`
-  against `.env.example`: missing, extra, duplicate, and placeholder keys,
-  plus type hints for ports, URLs, and enums. Reports key names only,
-  never values, so output is safe for CI logs.
 
 ## How I build
 
@@ -67,6 +67,17 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
 
 ## Supporting work
 
+- **[rtl-check](https://github.com/9bzero/rtl-check)** — Zero-dependency
+  TypeScript library, CLI, and playground that flag Arabic/BiDi problems
+  in text and CSS before they ship: wrong direction, misplaced
+  punctuation, mixed numerals, and physical CSS properties that should
+  be logical.- **[clipcheck](https://github.com/9bzero/clipcheck)** — Local pre-publish
+  checks for TikTok, Reels, and Shorts clips — dimensions, loudness,
+  silence, black frames, hook window, safe zones — each finding paired
+  with a concrete fix. Runs entirely on your machine.- **[env-check](https://github.com/9bzero/env-check)** — Validates `.env`
+  against `.env.example`: missing, extra, duplicate, and placeholder keys,
+  plus type hints for ports, URLs, and enums. Reports key names only,
+  never values, so output is safe for CI logs.
 - **[saudi-utils](https://github.com/9bzero/saudi-utils)** — Zero-dependency
   Saudi format utilities: IBAN, mobile numbers, Hijri dates, Arabic
   numerals, SAR currency.
