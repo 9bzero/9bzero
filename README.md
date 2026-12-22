@@ -1,7 +1,7 @@
 # s
 
 **Building AI developer tools for Arabic — prompt regression, trace
-redaction, chunking, output validation, and RAG evaluation.**
+redaction, chunking, tool-schema linting, and output validation.**
 
 AI features fail in boring, checkable ways: an Arabic prompt whose
 direction and numerals break before it reaches the model, structured
@@ -17,6 +17,7 @@ as first-class inputs, not a locale added at the end.
 | Prompt changes that must not regress | [prompt-regression](https://github.com/9bzero/prompt-regression) | [Playground](https://9bzero.github.io/prompt-regression/) |
 | LLM traces with secrets or PII | [llm-trace-redactor](https://github.com/9bzero/llm-trace-redactor) | [Playground](https://9bzero.github.io/llm-trace-redactor/) |
 | Arabic documents for RAG | [arabic-chunker](https://github.com/9bzero/arabic-chunker) | [Playground](https://9bzero.github.io/arabic-chunker/) |
+| Agent tool / function definitions | [tool-schema-lint](https://github.com/9bzero/tool-schema-lint) | [Playground](https://9bzero.github.io/tool-schema-lint/) |
 | Arabic prompts for an LLM | [arabic-prompt-check](https://github.com/9bzero/arabic-prompt-check) | [Playground](https://9bzero.github.io/arabic-prompt-check/) |
 | Structured model output | [ai-output-validator](https://github.com/9bzero/ai-output-validator) | [Playground](https://9bzero.github.io/ai-output-validator/) |
 | Retrieval / RAG | [rag-eval-lite](https://github.com/9bzero/rag-eval-lite) | [Playground](https://9bzero.github.io/rag-eval-lite/) |
@@ -36,6 +37,10 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
 - **[arabic-chunker](https://github.com/9bzero/arabic-chunker)** —
   Arabic-aware chunking for RAG: headings, sentences, overlap, and metadata
   that respect Arabic text instead of splitting it like English.
+- **[tool-schema-lint](https://github.com/9bzero/tool-schema-lint)** —
+  Lints LLM agent tool definitions locally: strict-mode JSON Schema
+  issues, ambiguous or duplicate names, unbounded fields, and Arabic
+  BiDi problems in descriptions — before a malformed tool breaks a call.
 - **[arabic-prompt-check](https://github.com/9bzero/arabic-prompt-check)** —
   Checks Arabic prompts before they reach the model: paragraph direction,
   BiDi control characters, mixed numeral systems, unisolated URLs, code,
@@ -44,10 +49,6 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
   Validates structured AI output against your schema and rules, and
   reports exactly which field failed and why — so malformed model output
   is caught in CI or at the boundary, not in production.
-- **[rag-eval-lite](https://github.com/9bzero/rag-eval-lite)** — Lightweight,
-  local evaluation for retrieval pipelines: run a question set against
-  your retriever and see hit rate and ranking quality without standing up
-  a heavyweight eval platform.
 
 ## How I build
 
@@ -67,14 +68,19 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
 
 ## Supporting work
 
+- **[rag-eval-lite](https://github.com/9bzero/rag-eval-lite)** — Lightweight,
+  local evaluation for retrieval pipelines: hit rate and ranking quality
+  without a heavyweight eval platform.
 - **[rtl-check](https://github.com/9bzero/rtl-check)** — Zero-dependency
   TypeScript library, CLI, and playground that flag Arabic/BiDi problems
   in text and CSS before they ship: wrong direction, misplaced
   punctuation, mixed numerals, and physical CSS properties that should
-  be logical.- **[clipcheck](https://github.com/9bzero/clipcheck)** — Local pre-publish
+  be logical.
+- **[clipcheck](https://github.com/9bzero/clipcheck)** — Local pre-publish
   checks for TikTok, Reels, and Shorts clips — dimensions, loudness,
   silence, black frames, hook window, safe zones — each finding paired
-  with a concrete fix. Runs entirely on your machine.- **[env-check](https://github.com/9bzero/env-check)** — Validates `.env`
+  with a concrete fix. Runs entirely on your machine.
+- **[env-check](https://github.com/9bzero/env-check)** — Validates `.env`
   against `.env.example`: missing, extra, duplicate, and placeholder keys,
   plus type hints for ports, URLs, and enums. Reports key names only,
   never values, so output is safe for CI logs.
