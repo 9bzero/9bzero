@@ -14,7 +14,7 @@ inputs, not a locale added at the end.
 
 | If you are building… | Start with | Try it |
 |---|---|---|
-| Installing agent skills safely | [skillshield](https://github.com/9bzero/skillshield) | [Playground](https://9bzero.github.io/skillshield/) |
+| Installing agent skills safely, including Arabic/RTL risks | [rtl-skill-audit](https://github.com/9bzero/rtl-skill-audit) | [Playground](https://9bzero.github.io/rtl-skill-audit/) |
 | Prompt changes that must not regress | [prompt-regression](https://github.com/9bzero/prompt-regression) | [Playground](https://9bzero.github.io/prompt-regression/) |
 | LLM traces with secrets or PII | [llm-trace-redactor](https://github.com/9bzero/llm-trace-redactor) | [Playground](https://9bzero.github.io/llm-trace-redactor/) |
 | Arabic documents for RAG | [arabic-chunker](https://github.com/9bzero/arabic-chunker) | [Playground](https://9bzero.github.io/arabic-chunker/) |
@@ -28,11 +28,12 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
 
 ## Selected work
 
-- **[skillshield](https://github.com/9bzero/skillshield)** — Scans an
-  agent skill before you install it: secret access, download-and-execute,
-  exfiltration, prompt injection, and destructive commands, with a clear
-  risk grade for each finding. Local-first, zero dependencies, and it
-  never executes what it scans.
+- **[rtl-skill-audit](https://github.com/9bzero/rtl-skill-audit)** — Audits
+  agent skills in English and Arabic before you install them: secret access,
+  download-and-execute, exfiltration, prompt injection, MCP tool listings,
+  and Arabic/RTL/BiDi deception, with capability summaries, risk chains,
+  SARIF, lock/verify, and a published benchmark corpus. Local-first, zero
+  dependencies, and it never executes what it scans.
 - **[prompt-regression](https://github.com/9bzero/prompt-regression)** —
   Snapshot assertions, weighted scoring, and diffs for LLM outputs, so a
   prompt or model change that quietly makes answers worse fails in CI —
