@@ -1,19 +1,20 @@
 # s
 
-**Building AI developer tools for Arabic — prompt regression, trace
-redaction, chunking, tool-schema linting, and output validation.**
+**Building AI developer tools — agent-skill security, prompt regression,
+trace redaction, and Arabic-first validation.**
 
-AI features fail in boring, checkable ways: an Arabic prompt whose
-direction and numerals break before it reaches the model, structured
-output that almost matches the schema, retrieval that quietly returns
-the wrong passages. I build the small, tested, local-first tools that
-catch those failures before your users do — with Arabic and RTL treated
-as first-class inputs, not a locale added at the end.
+AI features fail in boring, checkable ways: a skill that quietly reads
+your SSH keys, a prompt change that makes answers worse, an Arabic
+prompt whose direction and numerals break before it reaches the model.
+I build the small, tested, local-first tools that catch those failures
+before your users do — with Arabic and RTL treated as first-class
+inputs, not a locale added at the end.
 
 ## Start here
 
 | If you are building… | Start with | Try it |
 |---|---|---|
+| Installing agent skills safely | [skillshield](https://github.com/9bzero/skillshield) | [Playground](https://9bzero.github.io/skillshield/) |
 | Prompt changes that must not regress | [prompt-regression](https://github.com/9bzero/prompt-regression) | [Playground](https://9bzero.github.io/prompt-regression/) |
 | LLM traces with secrets or PII | [llm-trace-redactor](https://github.com/9bzero/llm-trace-redactor) | [Playground](https://9bzero.github.io/llm-trace-redactor/) |
 | Arabic documents for RAG | [arabic-chunker](https://github.com/9bzero/arabic-chunker) | [Playground](https://9bzero.github.io/arabic-chunker/) |
@@ -27,6 +28,11 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
 
 ## Selected work
 
+- **[skillshield](https://github.com/9bzero/skillshield)** — Scans an
+  agent skill before you install it: secret access, download-and-execute,
+  exfiltration, prompt injection, and destructive commands, with a clear
+  risk grade for each finding. Local-first, zero dependencies, and it
+  never executes what it scans.
 - **[prompt-regression](https://github.com/9bzero/prompt-regression)** —
   Snapshot assertions, weighted scoring, and diffs for LLM outputs, so a
   prompt or model change that quietly makes answers worse fails in CI —
@@ -45,11 +51,6 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
   Checks Arabic prompts before they reach the model: paragraph direction,
   BiDi control characters, mixed numeral systems, unisolated URLs, code,
   and placeholders — each finding paired with a concrete fix.
-- **[ai-output-validator](https://github.com/9bzero/ai-output-validator)** —
-  Validates structured AI output against your schema and rules, and
-  reports exactly which field failed and why — so malformed model output
-  is caught in CI or at the boundary, not in production.
-
 ## How I build
 
 - **Validation before vibes.** If a tool claims to check something, it
@@ -68,6 +69,9 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
 
 ## Supporting work
 
+- **[ai-output-validator](https://github.com/9bzero/ai-output-validator)** —
+  Validates structured AI output against your schema and rules, and
+  reports exactly which field failed and why.
 - **[rag-eval-lite](https://github.com/9bzero/rag-eval-lite)** — Lightweight,
   local evaluation for retrieval pipelines: hit rate and ranking quality
   without a heavyweight eval platform.
