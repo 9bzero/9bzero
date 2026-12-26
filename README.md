@@ -14,7 +14,7 @@ inputs, not a locale added at the end.
 
 | If you are building… | Start with | Try it |
 |---|---|---|
-| Installing agent skills safely, including Arabic/RTL risks | [rtl-skill-audit](https://github.com/9bzero/rtl-skill-audit) | [Playground](https://9bzero.github.io/rtl-skill-audit/) |
+| Checking whether an agent skill is safe to install | [is-this-skill-safe](https://github.com/9bzero/is-this-skill-safe) | [Playground](https://9bzero.github.io/is-this-skill-safe/) |
 | Prompt changes that must not regress | [prompt-regression](https://github.com/9bzero/prompt-regression) | [Playground](https://9bzero.github.io/prompt-regression/) |
 | LLM traces with secrets or PII | [llm-trace-redactor](https://github.com/9bzero/llm-trace-redactor) | [Playground](https://9bzero.github.io/llm-trace-redactor/) |
 | Arabic documents for RAG | [arabic-chunker](https://github.com/9bzero/arabic-chunker) | [Playground](https://9bzero.github.io/arabic-chunker/) |
@@ -28,7 +28,7 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
 
 ## Selected work
 
-- **[rtl-skill-audit](https://github.com/9bzero/rtl-skill-audit)** — Audits
+- **[is-this-skill-safe](https://github.com/9bzero/is-this-skill-safe)** — Audits
   agent skills in English and Arabic before you install them: secret access,
   download-and-execute, exfiltration, prompt injection, MCP tool listings,
   and Arabic/RTL/BiDi deception, with capability summaries, risk chains,
