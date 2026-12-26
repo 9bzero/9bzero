@@ -30,9 +30,10 @@ Every tool is local-first, tested in CI, and documented with runnable examples a
 
 - **[is-this-skill-safe](https://github.com/9bzero/is-this-skill-safe)** — Audits
   agent skills in English and Arabic before you install them: secret access,
-  download-and-execute, exfiltration, prompt injection, MCP tool listings,
-  and Arabic/RTL/BiDi deception, with capability summaries, risk chains,
-  SARIF, lock/verify, and a published benchmark corpus. Local-first, zero
+  download-and-execute, exfiltration, multilingual prompt injection, MCP and
+  A2A listings, and Arabic/RTL/BiDi deception — from a local path or a GitHub
+  URL, with capability summaries, risk chains, SARIF, lock/verify, a GitHub
+  Action, and a published 240-case benchmark. Local-first, zero
   dependencies, and it never executes what it scans.
 - **[prompt-regression](https://github.com/9bzero/prompt-regression)** —
   Snapshot assertions, weighted scoring, and diffs for LLM outputs, so a
