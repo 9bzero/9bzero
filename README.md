@@ -24,7 +24,7 @@ npx should-this-tool-call-run check ./tool-call.json
 
 Each tool is zero-dependency, runs locally, never executes what it
 checks, and ships a published benchmark you are invited to break:
-240, 238, and 260 cases respectively, including the failures.
+318, 238, and 260 cases respectively, including the failures.
 
 What makes them different is not another rule list. It is the audit
 trail: capability summaries and risk chains, memory-snapshot diffs that
