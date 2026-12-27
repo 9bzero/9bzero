@@ -280,6 +280,25 @@ no new blocks. The blind 0.10 above remains the generalization
 evidence; whether the concept layer generalizes needs a third
 sealed corpus measured blind. 102 tests.
 
+That **third held-out corpus** has now been measured: 80 fresh
+abstract descriptive cases (52 risky, 28 benign; 50 English, 30
+Arabic), written from publicly documented risk categories only,
+sealed by SHA-256 and pushed to `main` at commit `907c39b` before
+the scanner was run on them, with no rule tuned against them before
+or after. **Blind run: TP 7 / FN 45 / FP 1 / TN 27 — precision
+0.88, recall 0.13, F1 0.23.** English risky cases 7/36 detected;
+Arabic risky cases 0/16; benign controls 27/28 clean. So the
+composite concept layer does not generalize to fresh abstract
+wording on this evidence: blind recall 0.13 sits between the first
+corpus's blind 0.23 and the second's blind 0.10, far below the
+second corpus's 0.44 regression re-run, which remains regression
+evidence only. Precision stayed high, so the scanner remains
+conservative — a `pass` verdict is not proof a skill is safe.
+Method, per-category results, misses, and the false positive, named
+by case id: `benchmark/HELDOUT3.md` in the is-this-skill-safe
+repository. Limits: one author, abstract descriptive wording only,
+no literal instruction text.
+
 ## 5. Enforcement additions after the field test
 
 Two gaps the field test could not cover — live enforcement — were

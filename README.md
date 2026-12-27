@@ -52,9 +52,14 @@ detection (one manual reviewer, one snapshot; limits stated in full):
   re-runs 52/52 with 0 false positives — regression evidence only. A
   second, fresh 80-case corpus, sealed the same way with no rules
   tuned against it, scored recall **0.10** blind at 107 rules (TP 5 /
-  FN 47 / FP 0 / TN 28). That second blind number is the current
-  generalization evidence, and it is weak: precision held, abstract
-  paraphrases mostly were not caught.
+  FN 47 / FP 0 / TN 28). A composite concept layer then lifted the
+  second corpus to recall 0.44 on re-run — regression evidence only.
+  A third, fresh 80-case abstract descriptive corpus (50 English, 30
+  Arabic), sealed by SHA-256 before its first run with no rules tuned
+  against it, scored recall **0.13** blind (TP 7 / FN 45 / FP 1 /
+  TN 27; Arabic risky 0/16). That third blind number is the current
+  generalization evidence, and it is weak: precision held (0.88),
+  fresh abstract wording mostly was not caught.
 - **24 public agent instruction files**: 16/4/4 → **21/1/2**, with zero
   false blocks (was 3 of 4).
 - **27 public MCP server configs**: no config-audit mode existed before;
