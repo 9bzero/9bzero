@@ -33,6 +33,27 @@ safer rewrites of dangerous tool calls, and detection for Arabic
 injection, BiDi deception, tatweel/diacritic obfuscation, and Arabizi —
 the attacks English-only scanners miss.
 
+## Field test on real public artifacts
+
+On 2026-12-27 the trilogy was run, statically and without executing
+anything, over three mostly-legitimate public samples — so the numbers
+measure false-positive burden and capability disclosure, not malware
+detection (one manual reviewer, one snapshot; limits stated in full):
+
+- **144 published skills** (61 official / 69 community / 14 individual;
+  all 144 manually reviewed): pass/review/block 91/18/35 → **109/35/0**;
+  non-pass verdicts judged fully false / overstated / proportionate went
+  27/23/3 → 6/6/23, and all 12 previously missed capabilities are now
+  disclosed.
+- **24 public agent instruction files**: 16/4/4 → **21/1/2**, with zero
+  false blocks (was 3 of 4).
+- **27 public MCP server configs**: no config-audit mode existed before;
+  the new `mcp-config` mode gives **7 allow / 20 review / 0 block** with
+  a declared capability scope for every server.
+
+Method, checklist, tables, and honest limits:
+[FIELD-TEST.md](FIELD-TEST.md).
+
 ## Supporting tools
 
 - **[prompt-regression](https://github.com/9bzero/prompt-regression)** —
