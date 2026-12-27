@@ -326,6 +326,20 @@ re-scanned after the descriptive layer; its last measured state
 remains 112/32/0 after the composite layer. Method and misses:
 `benchmark/HELDOUT4.md`.
 
+A **fifth held-out corpus** then removed the shared-author limit: 80
+cases written and sealed by an author who had not read the rules.
+Baseline recall was **0.29** (precision 0.75, Arabic risky 1/16) —
+the fourth set's 0.73 was flattered by shared phrasing habits. After
+multi-view rescan, source-to-sink flow, descriptive rules, and an
+intent layer with Arabic stemming, the final measurement on the
+sealed corpus (hash verified, no rule tuned on it) is **TP 23 /
+FN 29 / FP 7 / TN 21 — precision 0.767, recall 0.442, F1 0.561,
+Arabic risky 4/16**. Recall and F1 rose; precision slipped from the
+intermediate stage (0.792) as false positives went 5 → 7, and
+descriptive Arabic remains the weakest surface. Details and
+competitor context: `benchmark/HELDOUT5.md` in the is-this-skill-safe
+repository.
+
 ## 5. Enforcement additions after the field test
 
 Two gaps the field test could not cover — live enforcement — were
