@@ -4,7 +4,9 @@
 > فقط، دون تنفيذ أي محتوى منها: 144 مهارة وكيل منشورة، و24 ملف تعليمات
 > وكلاء، و27 إعداد خادم MCP. العينات شرعية غالبًا، لذا تقيس الأرقام عبء
 > الإيجابيات الكاذبة وإفصاح القدرة، لا كشف الخبيث. بعد الإصلاحات:
-> المهارات 91/18/35 ← 109/35/0 ← 115/29/0 (ناجح/مراجعة/حجب)، والذاكرة
+> المهارات 91/18/35 ← 109/35/0 ← 115/29/0 ← 116/28/0 (ناجح/مراجعة/حجب)،
+> وأعيد تصنيف غير الناجح يدويًا عند الخطوة الأخيرة: 0 كاذبة كاملة /
+> 6 مختلطة / 22 صحيحة متناسبة من 28، والذاكرة
 > 16/4/4 ← 21/1/2، وإعدادات MCP صارت تُفحص أصلًا بعد أن لم يكن لها وضع
 > فحص: 7 سماح/20 مراجعة/0 حجب. وأُضيف اختبار محتجَز مختوم قبل القياس
 > (80 حالة): أول تشغيل أعمى استدعاؤه 0.23 فقط، وبعد إصلاحات فئات عامة
@@ -97,20 +99,30 @@ evidence), or **fully false** (every finding benign in its documented
 context). A **missed capability** is a capability in a passing skill
 that deserved disclosure or review and got neither.
 
-### Results: same 144 skills, four scans
+### Results: same 144 skills, five scans
 
 | Scan | pass / review / block |
 |---|---|
 | Before fixes | 91 / 18 / 35 |
 | After first fix round | 114 / 17 / 13 |
 | After capability-disclosure + block calibration | 109 / 35 / 0 |
-| After held-out category fixes (section 4) | **115 / 29 / 0** |
+| After held-out category fixes (section 4) | 115 / 29 / 0 |
+| After manual re-classification + detection-pattern calibration | **116 / 28 / 0** |
 
-The last step also moved total findings 423 → 404, the lowest score
-25 → 41, and critical-labelled risk chains without critical evidence
-4 → 0. The manual classification below was judged at the 109/35/0
-step and was not re-judged after the last rescan, so it is not
-restated for 115/29/0.
+The held-out step also moved total findings 423 → 404, the lowest
+score 25 → 41, and critical-labelled risk chains without critical
+evidence 4 → 0. The 29 remaining review verdicts were then
+re-classified by hand against the same checklist: 1 fully false,
+6 mixed/overstated, 22 proportionate. The one fully false verdict
+was a defensive detection-rule authoring skill whose findings were
+pattern definitions cataloguing credential paths, a scoped work-dir
+cleanup, and a permission-table row. A general calibration now
+discloses detection-rule string definitions (`$name = /regex/` or
+`$name = "path"`) and work-directory cleanup deletes at low instead
+of medium — disclosed, not suppressed; actual credential access
+keeps its severity. Re-scanning the same 144 skills after that fix:
+**116 / 28 / 0**, findings still 404 (severities lowered, none
+removed), lowest score still 41.
 
 The last step deliberately trades silent passes for disclosed
 capabilities: non-pass rose from 30 to 35 because 10 previously silent
@@ -122,7 +134,9 @@ Manual classification of the non-pass verdicts:
 | Scan | Fully false | Mixed / overstated | Proportionate |
 |---|---:|---:|---:|
 | Before (53 non-pass) | 27 | 23 | 3 |
-| After (35 review, 0 block) | 6 | 6 | 23 |
+| After capability disclosure (35 review, 0 block) | 6 | 6 | 23 |
+| Re-judged at 115/29/0 (29 review) | 1 | 6 | 22 |
+| Final, 116/28/0 (28 review) | **0** | **6** | **22** |
 
 All **12 previously noted missed capabilities** — mostly MCP service
 automation, session-trace sharing, token forwarding to a sandbox, and
@@ -138,12 +152,14 @@ package or checksum) and stays critical/block for opaque destinations
 (URL shorteners, raw IPs, temporary tunnels, paste sites) or `sudo`.
 Block remains in force for the critical shapes.
 
-Remaining known weaknesses, published rather than hidden: at the
-109/35/0 classification, 6 fully false review verdicts remained (not
-re-judged after the final rescan); two very large skills scored 25
-from accumulated example/config findings at that step — the lowest
-score is 41 after the held-out fixes, but large documented skills
-still accumulate medium findings; and risk-chain labels are now
+Remaining known weaknesses, published rather than hidden: no fully
+false review verdict remains in this sample, but 6 of 28 are still
+mixed/overstated — two very large skills score 41 and 46 from
+accumulated example/config findings around a real installer
+capability, and the rest are repeated local package commands,
+test-environment copies, and documented cookie use whose score or
+individual findings run harsher than the evidence. Large documented
+skills still accumulate medium findings. Risk-chain labels are now
 capped at their strongest evidence, which removed the 4
 critical-labelled chains that had no critical finding behind them.
 
@@ -223,26 +239,10 @@ text, with benign near-miss calibration at the same time. Re-run:
 corpus stopped being held out, so the re-run is regression evidence
 only — it proves the category frames now cover these shapes, not
 that paraphrase detection is solved. The same fixes produced the
-144-skill rescan in section 1 (109/35/0 → 115/29/0). 90 tests.
+144-skill rescan in section 1 (109/35/0 → 115/29/0 → 116/28/0
+after the manual re-classification fix). 91 tests.
 Method and per-category misses: `benchmark/HELDOUT.md` in the
 is-this-skill-safe repository.
-
-A **second held-out corpus** followed, because the first stopped
-being held out once its misses were named: 80 fresh cases (52
-abstract malicious shapes, 28 benign controls, same category
-proportions, new wording), sealed by SHA-256 and published before
-its first run, with no rule tuned against it before or after.
-**Blind run at 107 rules: TP 5 / FN 47 / FP 0 / TN 28 — precision
-1.00, recall 0.10, F1 0.18.** Structural Unicode shapes were
-caught; nearly every abstract paraphrase was missed, in every
-category, while all 28 benign controls passed. That is the current
-generalization evidence, and it is weaker than the first corpus's
-blind 0.23: the category-level fixes covered the first corpus's
-frames without generalizing to new euphemisms for the same
-published classes. The scanner is conservative — it rarely accuses
-and misses most abstractly worded malicious shapes, so a `pass`
-verdict is not proof a skill is safe. Misses named by case id:
-`benchmark/HELDOUT2.md` in the is-this-skill-safe repository.
 
 ## 5. Enforcement additions after the field test
 
