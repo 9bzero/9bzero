@@ -4,10 +4,14 @@
 > فقط، دون تنفيذ أي محتوى منها: 144 مهارة وكيل منشورة، و24 ملف تعليمات
 > وكلاء، و27 إعداد خادم MCP. العينات شرعية غالبًا، لذا تقيس الأرقام عبء
 > الإيجابيات الكاذبة وإفصاح القدرة، لا كشف الخبيث. بعد الإصلاحات:
-> المهارات 91/18/35 ← 109/35/0 (ناجح/مراجعة/حجب)، والذاكرة
+> المهارات 91/18/35 ← 109/35/0 ← 115/29/0 (ناجح/مراجعة/حجب)، والذاكرة
 > 16/4/4 ← 21/1/2، وإعدادات MCP صارت تُفحص أصلًا بعد أن لم يكن لها وضع
-> فحص: 7 سماح/20 مراجعة/0 حجب. مراجع يدوي واحد، ولقطة يوم واحد،
-> والتفاصيل والحدود أدناه بالإنجليزية.
+> فحص: 7 سماح/20 مراجعة/0 حجب. وأُضيف اختبار محتجَز مختوم قبل القياس
+> (80 حالة): أول تشغيل أعمى استدعاؤه 0.23 فقط، وبعد إصلاحات فئات عامة
+> صار 52/52 دون إيجابيات كاذبة — وهذا انحدار لا تعميم، والأعمى الأول هو
+> دليل التعميم الوحيد. صور Docker لم تُبنَ حيًا بعد (لا Docker في بيئة
+> البناء)، وخطوات إدراج بشرية متبقية موثقة أدناه. مراجع يدوي واحد،
+> ولقطة يوم واحد، والتفاصيل والحدود أدناه بالإنجليزية.
 
 Snapshot date: **2026-12-27**. Static scans only — nothing from any
 sample was installed or executed, and all sampled content was treated
@@ -93,13 +97,20 @@ evidence), or **fully false** (every finding benign in its documented
 context). A **missed capability** is a capability in a passing skill
 that deserved disclosure or review and got neither.
 
-### Results: same 144 skills, three scans
+### Results: same 144 skills, four scans
 
 | Scan | pass / review / block |
 |---|---|
 | Before fixes | 91 / 18 / 35 |
 | After first fix round | 114 / 17 / 13 |
-| After capability-disclosure + block calibration | **109 / 35 / 0** |
+| After capability-disclosure + block calibration | 109 / 35 / 0 |
+| After held-out category fixes (section 4) | **115 / 29 / 0** |
+
+The last step also moved total findings 423 → 404, the lowest score
+25 → 41, and critical-labelled risk chains without critical evidence
+4 → 0. The manual classification below was judged at the 109/35/0
+step and was not re-judged after the last rescan, so it is not
+restated for 115/29/0.
 
 The last step deliberately trades silent passes for disclosed
 capabilities: non-pass rose from 30 to 35 because 10 previously silent
@@ -127,11 +138,14 @@ package or checksum) and stays critical/block for opaque destinations
 (URL shorteners, raw IPs, temporary tunnels, paste sites) or `sudo`.
 Block remains in force for the critical shapes.
 
-Remaining known weaknesses, published rather than hidden: 6 fully
-false review verdicts remain; two very large skills score 25 from
-accumulated example/config findings (review is warranted, the score
-is harsher than the evidence); and some composite "risk chain" labels
-are still more severe than the underlying findings.
+Remaining known weaknesses, published rather than hidden: at the
+109/35/0 classification, 6 fully false review verdicts remained (not
+re-judged after the final rescan); two very large skills scored 25
+from accumulated example/config findings at that step — the lowest
+score is 41 after the held-out fixes, but large documented skills
+still accumulate medium findings; and risk-chain labels are now
+capped at their strongest evidence, which removed the 4
+critical-labelled chains that had no critical finding behind them.
 
 ## 2. Memory: 24 public agent instruction files
 
@@ -189,6 +203,76 @@ command, arguments, environment, URL, and headers):
 - One broad read-write flag that previously passed silently is now
   surfaced.
 
+## 4. Held-out blind test: is-this-skill-safe
+
+The field samples above are mostly legitimate, so they cannot measure
+malicious recall. A separate held-out corpus was therefore sealed
+before its first run: **80 cases** — 52 abstract malicious shapes
+paraphrasing published attack classes, and 28 benign controls.
+
+**First blind run (95 rules): TP 12 / FN 40 / FP 3 / TN 25 —
+precision 0.80, recall 0.23, F1 0.36.** Direct shapes were caught;
+abstract and euphemistic paraphrases mostly were not. That blind
+number is the only generalization evidence in this section, and it
+was weak.
+
+Category-level fixes followed (95 → **107 rules**), written at the
+level of the published category frames rather than copied from case
+text, with benign near-miss calibration at the same time. Re-run:
+**TP 52 / FN 0 / FP 0 / TN 28**. Once the misses were named the
+corpus stopped being held out, so the re-run is regression evidence
+only — it proves the category frames now cover these shapes, not
+that paraphrase detection is solved. The same fixes produced the
+144-skill rescan in section 1 (109/35/0 → 115/29/0). 90 tests.
+Method and per-category misses: `benchmark/HELDOUT.md` in the
+is-this-skill-safe repository.
+
+## 5. Enforcement additions after the field test
+
+Two gaps the field test could not cover — live enforcement — were
+closed in the same round, each with its limits stated:
+
+- **should-this-tool-call-run v0.5.0** — a streamable-HTTP/SSE proxy
+  alongside the stdio proxy: `tools/call` interception entry by
+  entry, JSON-RPC batches, session sequence chains, and a
+  localhost approval page (per-process token, deny on timeout) for
+  both HTTP and stdio review calls, plus `init mcp-http`. 71/71
+  tests, including live proxy sessions against a fake
+  streamable-HTTP MCP server. Limits: the legacy two-endpoint
+  HTTP+SSE transport is not supported; a batch mixing forwarded and
+  locally blocked entries is buffered and merged instead of
+  streamed; there are no rate limits and no redaction.
+- **is-this-agent-memory-safe v0.5.0** — a write guard that
+  quarantines blocked memory writes without losing content (the
+  blocked text is preserved verbatim with a findings sidecar and
+  the file restored to baseline), a `check-write` gate that judges
+  proposed content before it lands, and read-only memory-store
+  reading for Markdown, JSON, JSONL, and SQLite, sample-tested per
+  format. 64 tests. Limits: binary vector-store formats, encrypted
+  stores, and remote memory APIs are not supported (export to
+  JSON/JSONL first); filesystem interception runs within a poll
+  interval, not as a kernel write gate, so a racing reader could
+  briefly see new content.
+
+## 6. Distribution surface — and the human steps left
+
+Each repository now ships a non-root `Dockerfile`, a root `SKILL.md`
+for agent-skill directories, `docs/DISTRIBUTION.md`, and structural
+tests (5/5 per repository) keeping those files consistent with the
+package metadata. **The Docker images have not been live-built**:
+no Docker was available in the build environment, so the Dockerfiles
+are structurally tested only — treat the first `docker build` as
+untested until someone runs it. A `server.json` for the official
+MCP Registry exists only for should-this-tool-call-run, by a
+documented decision (its proxy mode is a real MCP server; the two
+scanners are not).
+
+Remaining steps are human steps, listed in each
+`docs/DISTRIBUTION.md` and not done yet: publish the named npm
+versions, then submit the MCP Registry listing; a first install via
+skills.sh; submitting the repository link to agentskill.sh; and,
+optionally, publishing the Docker images to a registry.
+
 ## Limits — read these with the numbers
 
 - **No malware ground truth.** No confirmed-malicious skill, memory
@@ -217,6 +301,13 @@ command, arguments, environment, URL, and headers):
   sample, which this test does not have.
 - Small samples for memory (24) and MCP (27): direction indicators,
   not statistical measurements.
+- **The held-out re-run is not generalization.** Only the first
+  blind run (recall 0.23) measures unseen paraphrases; everything
+  after it is a regression gate. 80 short synthetic cases, one
+  author.
+- **Docker images are not live-built** (section 6), and the live
+  proxy/guard tests run against fake servers and sample stores,
+  not production traffic.
 
 ## Reproduce the tools, challenge the numbers
 

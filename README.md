@@ -41,15 +41,31 @@ measure false-positive burden and capability disclosure, not malware
 detection (one manual reviewer, one snapshot; limits stated in full):
 
 - **144 published skills** (61 official / 69 community / 14 individual;
-  all 144 manually reviewed): pass/review/block 91/18/35 → **109/35/0**;
-  non-pass verdicts judged fully false / overstated / proportionate went
-  27/23/3 → 6/6/23, and all 12 previously missed capabilities are now
-  disclosed.
+  all 144 manually reviewed): pass/review/block 91/18/35 → 109/35/0 →
+  **115/29/0**; non-pass verdicts judged fully false / overstated /
+  proportionate went 27/23/3 → 6/6/23 (judged at the 109/35/0 step),
+  and all 12 previously missed capabilities are now disclosed.
+- **Held-out blind test** (is-this-skill-safe): an 80-case corpus sealed
+  before its first run scored recall **0.23** blind (TP 12 / FN 40 /
+  FP 3 / TN 25); after category-level fixes (95 → 107 rules) it re-runs
+  52/52 with 0 false positives — regression evidence only, the blind
+  number is the generalization evidence.
 - **24 public agent instruction files**: 16/4/4 → **21/1/2**, with zero
   false blocks (was 3 of 4).
 - **27 public MCP server configs**: no config-audit mode existed before;
   the new `mcp-config` mode gives **7 allow / 20 review / 0 block** with
   a declared capability scope for every server.
+
+Since then: should-this-tool-call-run v0.5.0 gates live MCP traffic
+over stdio and streamable HTTP/SSE with a localhost approval page
+(legacy two-endpoint transport unsupported, no rate limits or
+redaction), and is-this-agent-memory-safe v0.5.0 quarantines blocked
+memory writes and reads Markdown/JSON/JSONL/SQLite stores read-only
+(binary vector, encrypted, and remote stores unsupported). Each repo
+ships a non-root Dockerfile and `SKILL.md`; the images are
+structurally tested (5/5 per repo) but **not live-built yet**, and
+the remaining registry/directory listings are documented human steps
+in each `docs/DISTRIBUTION.md`.
 
 Method, checklist, tables, and honest limits:
 [FIELD-TEST.md](FIELD-TEST.md).
