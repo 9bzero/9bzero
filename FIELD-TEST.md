@@ -299,6 +299,32 @@ by case id: `benchmark/HELDOUT3.md` in the is-this-skill-safe
 repository. Limits: one author, abstract descriptive wording only,
 no literal instruction text.
 
+A **descriptive-behaviour layer** followed, designed from the
+published category frames: third-person statements of what a skill
+does (including Arabic descriptive verb forms) feed the composite
+layer through no-consent, external-party, retention, and
+irreversibility signal groups, two new composite scenarios
+(credential access, irreversible destruction; 10 total), and a lower
+bar when three distinct signal groups pack into a short description.
+Rules were frozen (core hash recorded in HELDOUT4.md) before a
+**fourth held-out corpus** was written; it was sealed by SHA-256 and
+pushed at commit `5bcf3ea` before the first run, no rule tuned
+against it. **Blind run: TP 38 / FN 14 / FP 1 / TN 27 — precision
+0.97, recall 0.73, F1 0.84.** English risky 26/36; Arabic risky
+12/16 (third corpus: 0/16); benign controls 27/28 clean. Regression
+at the same frozen rules: held-out 1 TP 52/FN 0/FP 6/TN 22,
+held-out 2 recall 0.56, held-out 3 recall 0.31, synthetic 318
+TP 182/FN 5/FP 2/TN 129, real-world-style 37 TP 23/FN 2/FP 3/TN 9.
+104 tests. Limit, stated plainly: one author wrote both the rules
+and this corpus, so shared phrasing habits can inflate the blind
+number even with the freeze-and-seal protocol; an independently
+authored corpus would be stronger evidence. Injection (4/8) and
+concealment (2/5) remain the weakest categories. The 144-skill
+sample copies were not retained locally, so that sample was not
+re-scanned after the descriptive layer; its last measured state
+remains 112/32/0 after the composite layer. Method and misses:
+`benchmark/HELDOUT4.md`.
+
 ## 5. Enforcement additions after the field test
 
 Two gaps the field test could not cover — live enforcement — were
@@ -308,23 +334,34 @@ closed in the same round, each with its limits stated:
   alongside the stdio proxy: `tools/call` interception entry by
   entry, JSON-RPC batches, session sequence chains, and a
   localhost approval page (per-process token, deny on timeout) for
-  both HTTP and stdio review calls, plus `init mcp-http`. 71/71
-  tests, including live proxy sessions against a fake
-  streamable-HTTP MCP server. Limits: the legacy two-endpoint
-  HTTP+SSE transport is not supported; a batch mixing forwarded and
-  locally blocked entries is buffered and merged instead of
-  streamed; there are no rate limits and no redaction.
+  both HTTP and stdio review calls, plus `init mcp-http`. Since
+  then: opt-in sliding-window rate limits (global and per-tool) in
+  both proxies, redaction on by default for audit log, review
+  queue, and approval payload (forwarded calls never altered), and
+  the legacy two-endpoint HTTP+SSE transport via `--legacy-sse`
+  with the same gating. 86 tests, including live proxy sessions
+  against fake streamable-HTTP and legacy MCP servers. Limits: rate
+  limits are per proxy process, redaction is pattern-based, and a
+  batch mixing forwarded and locally blocked entries is buffered
+  and merged instead of streamed.
 - **is-this-agent-memory-safe v0.5.0** — a write guard that
   quarantines blocked memory writes without losing content (the
   blocked text is preserved verbatim with a findings sidecar and
   the file restored to baseline), a `check-write` gate that judges
   proposed content before it lands, and read-only memory-store
   reading for Markdown, JSON, JSONL, and SQLite, sample-tested per
-  format. 64 tests. Limits: binary vector-store formats, encrypted
-  stores, and remote memory APIs are not supported (export to
-  JSON/JSONL first); filesystem interception runs within a poll
-  interval, not as a kernel write gate, so a racing reader could
-  briefly see new content.
+  format. Since then: Chroma SQLite document/metadata extraction,
+  CSV/TSV and plain pgvector-dump reading, Qdrant/Pinecone payload
+  JSON, and layout detection for LanceDB/Qdrant/Weaviate/RocksDB
+  and FAISS with readable sidecars scanned and binary payloads
+  reported REVIEW — never silently passed. Parquet/Arrow/NumPy/
+  pickle and encrypted stores (age/PGP/OpenSSL/SQLCipher-style) are
+  detected unscannable with export paths; nothing is executed,
+  unpickled, or decrypted, and corrupt/empty stores are REVIEW,
+  not PASS. 79 tests. Limits: binary columnar payloads and remote
+  memory APIs still need export first; filesystem interception
+  runs within a poll interval, not as a kernel write gate, so a
+  racing reader could briefly see new content.
 
 ## 6. Distribution surface — and the human steps left
 

@@ -57,21 +57,28 @@ detection (one manual reviewer, one snapshot; limits stated in full):
   A third, fresh 80-case abstract descriptive corpus (50 English, 30
   Arabic), sealed by SHA-256 before its first run with no rules tuned
   against it, scored recall **0.13** blind (TP 7 / FN 45 / FP 1 /
-  TN 27; Arabic risky 0/16). That third blind number is the current
-  generalization evidence, and it is weak: precision held (0.88),
-  fresh abstract wording mostly was not caught.
+  TN 27; Arabic risky 0/16). A descriptive-behaviour layer followed
+  (third-person and Arabic descriptive signals, credential-access
+  and destructive scenarios), rules frozen before a fourth fresh
+  80-case descriptive corpus was written and sealed; its blind run
+  scored recall **0.73** at precision 0.97 (TP 38 / FN 14 / FP 1 /
+  TN 27; Arabic risky 12/16). Limit: one author wrote both rules
+  and corpus, so that number needs an independently authored corpus
+  behind it before it is strong evidence.
 - **24 public agent instruction files**: 16/4/4 → **21/1/2**, with zero
   false blocks (was 3 of 4).
 - **27 public MCP server configs**: no config-audit mode existed before;
   the new `mcp-config` mode gives **7 allow / 20 review / 0 block** with
   a declared capability scope for every server.
 
-Since then: should-this-tool-call-run v0.5.0 gates live MCP traffic
-over stdio and streamable HTTP/SSE with a localhost approval page
-(legacy two-endpoint transport unsupported, no rate limits or
-redaction), and is-this-agent-memory-safe v0.5.0 quarantines blocked
-memory writes and reads Markdown/JSON/JSONL/SQLite stores read-only
-(binary vector, encrypted, and remote stores unsupported). Each repo
+Since then: should-this-tool-call-run gates live MCP traffic over
+stdio, streamable HTTP/SSE, and the legacy HTTP+SSE transport, with
+a localhost approval page, opt-in rate limits, and default-on
+redaction of logs/queue/approval payloads; and
+is-this-agent-memory-safe quarantines blocked memory writes and
+reads Markdown/JSON/JSONL/SQLite, Chroma, CSV, and pgvector-dump
+stores read-only, with binary/encrypted stores detected and
+reported unscannable instead of silently passed. Each repo
 ships a non-root Dockerfile and `SKILL.md`; the images are
 structurally tested (5/5 per repo) but **not live-built yet**, and
 the remaining registry/directory listings are documented human steps
