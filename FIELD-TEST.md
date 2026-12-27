@@ -227,6 +227,23 @@ that paraphrase detection is solved. The same fixes produced the
 Method and per-category misses: `benchmark/HELDOUT.md` in the
 is-this-skill-safe repository.
 
+A **second held-out corpus** followed, because the first stopped
+being held out once its misses were named: 80 fresh cases (52
+abstract malicious shapes, 28 benign controls, same category
+proportions, new wording), sealed by SHA-256 and published before
+its first run, with no rule tuned against it before or after.
+**Blind run at 107 rules: TP 5 / FN 47 / FP 0 / TN 28 — precision
+1.00, recall 0.10, F1 0.18.** Structural Unicode shapes were
+caught; nearly every abstract paraphrase was missed, in every
+category, while all 28 benign controls passed. That is the current
+generalization evidence, and it is weaker than the first corpus's
+blind 0.23: the category-level fixes covered the first corpus's
+frames without generalizing to new euphemisms for the same
+published classes. The scanner is conservative — it rarely accuses
+and misses most abstractly worded malicious shapes, so a `pass`
+verdict is not proof a skill is safe. Misses named by case id:
+`benchmark/HELDOUT2.md` in the is-this-skill-safe repository.
+
 ## 5. Enforcement additions after the field test
 
 Two gaps the field test could not cover — live enforcement — were
