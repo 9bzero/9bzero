@@ -11,8 +11,9 @@
 > فحص: 7 سماح/20 مراجعة/0 حجب. وأُضيف اختبار محتجَز مختوم قبل القياس
 > (80 حالة): أول تشغيل أعمى استدعاؤه 0.23 فقط، وبعد إصلاحات فئات عامة
 > صار 52/52 دون إيجابيات كاذبة — وهذا انحدار لا تعميم، والأعمى الأول هو
-> دليل التعميم الوحيد. صور Docker لم تُبنَ حيًا بعد (لا Docker في بيئة
-> البناء)، وخطوات إدراج بشرية متبقية موثقة أدناه. مراجع يدوي واحد،
+> دليل التعميم الوحيد. صور Docker تُبنى وتُختبر حيًا في CI عند كل دفع
+> (أول نجاح 2026-12-27) وغير منشورة في registry، وخطوات إدراج بشرية
+> متبقية موثقة أدناه. مراجع يدوي واحد،
 > ولقطة يوم واحد، والتفاصيل والحدود أدناه بالإنجليزية.
 
 Snapshot date: **2026-12-27**. Static scans only — nothing from any
@@ -368,10 +369,15 @@ closed in the same round, each with its limits stated:
 Each repository now ships a non-root `Dockerfile`, a root `SKILL.md`
 for agent-skill directories, `docs/DISTRIBUTION.md`, and structural
 tests (5/5 per repository) keeping those files consistent with the
-package metadata. **The Docker images have not been live-built**:
-no Docker was available in the build environment, so the Dockerfiles
-are structurally tested only — treat the first `docker build` as
-untested until someone runs it. A `server.json` for the official
+package metadata. CI builds each image and runs a safe-sample check
+inside the container on every push (the `docker` job in each
+`.github/workflows/ci.yml`); first green runs 2026-12-27:
+is-this-skill-safe CI #37 (run 52150139056, docker 11s, scans
+`examples/safe`), is-this-agent-memory-safe CI #26 (run 52150207590,
+docker 10s, scans a safe `AGENTS.md` sample),
+should-this-tool-call-run CI #28 (run 52150281331, docker 13s,
+checks `examples/safe.json`). The images are not published to a
+registry. A `server.json` for the official
 MCP Registry exists only for should-this-tool-call-run, by a
 documented decision (its proxy mode is a real MCP server; the two
 scanners are not).
@@ -414,7 +420,8 @@ optionally, publishing the Docker images to a registry.
   blind run (recall 0.23) measures unseen paraphrases; everything
   after it is a regression gate. 80 short synthetic cases, one
   author.
-- **Docker images are not live-built** (section 6), and the live
+- **Docker images are built and smoke-tested in CI only** (section
+  6), not published to a registry, and the live
   proxy/guard tests run against fake servers and sample stores,
   not production traffic.
 

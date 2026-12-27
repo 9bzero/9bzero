@@ -80,7 +80,8 @@ reads Markdown/JSON/JSONL/SQLite, Chroma, CSV, and pgvector-dump
 stores read-only, with binary/encrypted stores detected and
 reported unscannable instead of silently passed. Each repo
 ships a non-root Dockerfile and `SKILL.md`; the images are
-structurally tested (5/5 per repo) but **not live-built yet**, and
+structurally tested (5/5 per repo) and built and smoke-tested in CI
+on every push, but not published to a registry, and
 the remaining registry/directory listings are documented human steps
 in each `docs/DISTRIBUTION.md`.
 
