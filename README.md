@@ -46,11 +46,15 @@ detection (one manual reviewer, one snapshot; limits stated in full):
   overstated / proportionate went 27/23/3 → 6/6/23 → **0/6/22**
   (re-judged by hand at the final step),
   and all 12 previously missed capabilities are now disclosed.
-- **Held-out blind test** (is-this-skill-safe): an 80-case corpus sealed
-  before its first run scored recall **0.23** blind (TP 12 / FN 40 /
-  FP 3 / TN 25); after category-level fixes (95 → 107 rules) it re-runs
-  52/52 with 0 false positives — regression evidence only, the blind
-  number is the generalization evidence.
+- **Held-out blind tests** (is-this-skill-safe): a first 80-case corpus
+  sealed before its first run scored recall **0.23** blind (TP 12 /
+  FN 40 / FP 3 / TN 25); after category-level fixes (95 → 107 rules) it
+  re-runs 52/52 with 0 false positives — regression evidence only. A
+  second, fresh 80-case corpus, sealed the same way with no rules
+  tuned against it, scored recall **0.10** blind at 107 rules (TP 5 /
+  FN 47 / FP 0 / TN 28). That second blind number is the current
+  generalization evidence, and it is weak: precision held, abstract
+  paraphrases mostly were not caught.
 - **24 public agent instruction files**: 16/4/4 → **21/1/2**, with zero
   false blocks (was 3 of 4).
 - **27 public MCP server configs**: no config-audit mode existed before;
