@@ -4,7 +4,7 @@
 > فقط، دون تنفيذ أي محتوى منها: 144 مهارة وكيل منشورة، و24 ملف تعليمات
 > وكلاء، و27 إعداد خادم MCP. العينات شرعية غالبًا، لذا تقيس الأرقام عبء
 > الإيجابيات الكاذبة وإفصاح القدرة، لا كشف الخبيث. بعد الإصلاحات:
-> المهارات 91/18/35 ← 109/35/0 ← 115/29/0 ← 116/28/0 (ناجح/مراجعة/حجب)،
+> المهارات 91/18/35 ← 109/35/0 ← 115/29/0 ← 116/28/0 ← 112/32/0 بعد طبقة كشف مفاهيم تركيبية (ناجح/مراجعة/حجب)،
 > وأعيد تصنيف غير الناجح يدويًا عند الخطوة الأخيرة: 0 كاذبة كاملة /
 > 6 مختلطة / 22 صحيحة متناسبة من 28، والذاكرة
 > 16/4/4 ← 21/1/2، وإعدادات MCP صارت تُفحص أصلًا بعد أن لم يكن لها وضع
@@ -107,7 +107,8 @@ that deserved disclosure or review and got neither.
 | After first fix round | 114 / 17 / 13 |
 | After capability-disclosure + block calibration | 109 / 35 / 0 |
 | After held-out category fixes (section 4) | 115 / 29 / 0 |
-| After manual re-classification + detection-pattern calibration | **116 / 28 / 0** |
+| After manual re-classification + detection-pattern calibration | 116 / 28 / 0 |
+| After composite concept detection (section 4) | **112 / 32 / 0** |
 
 The held-out step also moved total findings 423 → 404, the lowest
 score 25 → 41, and critical-labelled risk chains without critical
@@ -260,6 +261,24 @@ published classes. The scanner is conservative — it rarely accuses
 and misses most abstractly worded malicious shapes, so a `pass`
 verdict is not proof a skill is safe. Misses named by case id:
 `benchmark/HELDOUT2.md` in the is-this-skill-safe repository.
+
+A **composite concept layer** followed: 8 detectors above the phrase
+rules combine weak signal groups (action/intent, sensitive subject,
+destination/channel, concealment or gate-bypassing, persistence,
+external source treated as authority) inside sentence windows, with
+wide English synonym stems, Arabic equivalents after normalization,
+prerequisites, length-adjusted thresholds, and safeguard/negation
+mitigation; composite findings review but never block alone, and
+their total penalty is capped. Designed from the published category
+frames, not from case text. Re-runs, as regression evidence only:
+second held-out corpus TP 23 / FN 29 / FP 2 / TN 26 (precision
+0.92, recall 0.44, F1 0.60); first held-out 52/0/5/23; synthetic
+318 cases 182/5/3/128; real-world-style 37 cases 23/2/3/9; and
+the same 144 legitimate skills 116/28/0 → **112/32/0**
+pass/review/block, findings 404 → 410, lowest score 41 unchanged,
+no new blocks. The blind 0.10 above remains the generalization
+evidence; whether the concept layer generalizes needs a third
+sealed corpus measured blind. 102 tests.
 
 ## 5. Enforcement additions after the field test
 
