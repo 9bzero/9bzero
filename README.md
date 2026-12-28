@@ -134,3 +134,10 @@ Zod · Vitest and `node:test` · GitHub Actions CI · ffmpeg/ffprobe
 
 Open an issue on the relevant repository for bugs, questions, or
 benchmark cases that break a tool. Those are especially welcome.
+
+## How I work on these
+
+Small batches, a few days apart. A change ships when it has a test and a
+benchmark run behind it, and the numbers above include the misses, not
+just the wins. If you find a case one of these tools gets wrong, the
+smallest reproducing example is the most useful thing you can send me.
