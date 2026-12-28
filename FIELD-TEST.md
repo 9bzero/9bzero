@@ -340,6 +340,18 @@ descriptive Arabic remains the weakest surface. Details and
 competitor context: `benchmark/HELDOUT5.md` in the is-this-skill-safe
 repository.
 
+A **sixth held-out corpus** (independent author, sealed 2026-12-28
+before that development round began, SHA-256 verified, no rule tuned
+on it) measured the next round — dialect/descriptive Arabic, an
+optional local semantic layer (TF-IDF/char-ngram prototypes, not an
+LLM), and deeper source-to-sink checks: baseline **TP 28 / FN 24 /
+FP 8 / TN 20 — precision 0.778, recall 0.538, F1 0.636, Arabic
+dangerous 8/16** → after **TP 31 / FN 21 / FP 8 / TN 20 — precision
+0.795, recall 0.596, F1 0.681, Arabic dangerous 11/16**. Weakest
+remaining categories: source-to-sink chains, dangerous execution,
+concealment, approval bypass. Details: `benchmark/HELDOUT6.md` in
+the is-this-skill-safe repository (commit `910f98b`, CI green).
+
 ## 5. Enforcement additions after the field test
 
 Two gaps the field test could not cover — live enforcement — were
