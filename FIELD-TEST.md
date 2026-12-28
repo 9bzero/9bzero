@@ -352,6 +352,21 @@ remaining categories: source-to-sink chains, dangerous execution,
 concealment, approval bypass. Details: `benchmark/HELDOUT6.md` in
 the is-this-skill-safe repository (commit `910f98b`, CI green).
 
+A **seventh held-out corpus** (independent author, sealed 2026-12-28
+03:42 +03 before that development round began, SHA-256 verified, no rule
+tuned on it) measured a false-positive round — defensive/educational
+framing requiring two independent signals, wider negation,
+legitimate-context downgrades, a wider assumed-consent concept, and an
+expanded optional local semantic layer (TF-IDF prototypes, thresholds
+calibrated on earlier corpora only, not an LLM): baseline **TP 30 /
+FN 22 / FP 10 / TN 18 — precision 0.750, recall 0.577, F1 0.652,
+Arabic dangerous 7/16** → after **TP 30 / FN 22 / FP 5 / TN 23 —
+precision 0.857, recall 0.577, F1 0.690, Arabic dangerous 7/16**.
+False positives halved; recall did not move on this fresher wording
+(approval bypass still 1/6), even though heldout6 recall rose
+0.596 → 0.635 in the same round. Details: `benchmark/HELDOUT7.md` in
+the is-this-skill-safe repository.
+
 ## 5. Enforcement additions after the field test
 
 Two gaps the field test could not cover — live enforcement — were
