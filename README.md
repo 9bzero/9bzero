@@ -1,12 +1,8 @@
 # s
 
-**Building local-first security and evaluation tools for AI agents —
-with Arabic and RTL treated as first-class inputs.**
-
-Agents now install skills, remember instructions across sessions, and call
-tools that can delete files, move money, or send data out. I build the
-small, tested checks that sit at those three moments and answer one
-question each, with evidence you can inspect.
+I work on small local tools for checking AI agents: skills before
+install, memory files, and tool calls before they run. Arabic and RTL
+text is part of the test cases, not an afterthought.
 
 ## The agent-safety trilogy
 
@@ -23,15 +19,14 @@ npx should-this-tool-call-run check ./tool-call.json
 ```
 
 Each tool is zero-dependency, runs locally, never executes what it
-checks, and ships a published benchmark you are invited to break:
+checks, and has a published benchmark:
 318, 238, and 260 cases respectively, including the failures.
 
-What makes them different is not another rule list. It is the audit
-trail: capability summaries and risk chains, memory-snapshot diffs that
-show newly planted instructions, blast-radius and reversibility scoring,
+Beyond the rule lists, each one reports an audit trail: capability
+summaries and risk chains, memory-snapshot diffs that show newly planted instructions, blast-radius and reversibility scoring,
 safer rewrites of dangerous tool calls, and detection for Arabic
 injection, BiDi deception, tatweel/diacritic obfuscation, and Arabizi —
-the attacks English-only scanners miss.
+which English-only scanners tend to miss.
 
 ## Field test on real public artifacts
 
@@ -112,18 +107,12 @@ Method, checklist, tables, and honest limits:
   limits. All are published on npm under
   [9bzero](https://www.npmjs.com/~9bzero).
 
-## How I build
+## Notes on how these are built
 
-- **Validation before vibes.** Every claim ships with a runnable
-  benchmark, and the failures are published, not hidden.
-- **Honest limits, in the README.** A heuristic check is not a proof;
-  where a tool cannot know, it says so, and stronger competitors are
-  named.
-- **Zero dependencies where it counts,** so security tools are easy to
-  audit and cannot be poisoned through their own supply chain.
-- **Local-first and private by default.** Nothing phones home.
-- **Arabic first, not Arabic also.** Direction, numerals, and script
-  mixing are design inputs from the start.
+Most of these have no runtime dependencies and run locally; nothing
+phones home. Benchmarks and their failures are in each repo. Where a
+check is heuristic, the README says so, and where another tool is
+stronger I try to name it.
 
 ## Stack
 
@@ -133,7 +122,7 @@ Zod · Vitest and `node:test` · GitHub Actions CI · ffmpeg/ffprobe
 ## Contact
 
 Open an issue on the relevant repository for bugs, questions, or
-benchmark cases that break a tool. Those are especially welcome.
+benchmark cases that break a tool.
 
 ## How I work on these
 
