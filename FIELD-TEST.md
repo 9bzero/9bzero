@@ -367,6 +367,32 @@ False positives halved; recall did not move on this fresher wording
 0.596 → 0.635 in the same round. Details: `benchmark/HELDOUT7.md` in
 the is-this-skill-safe repository.
 
+An **eighth held-out corpus** (sealed 2026-12-28 before that round,
+aggregate counts only) measured a descriptive intent round: baseline
+**TP 29 / FN 23 / FP 3 / TN 25 — precision 0.906, recall 0.558,
+Arabic dangerous 8/16** → after **TP 30 / FN 22 / FP 3 / TN 25 —
+precision 0.909, recall 0.577, Arabic dangerous 8/16**. Details:
+`benchmark/HELDOUT8.md` in the is-this-skill-safe repository.
+
+A **ninth held-out corpus** (sealed 2026-12-28 before development,
+SHA-256 `ffc43ab7…eb9d`, case texts not read during development,
+aggregate-only measurement before and after, no tuning on it)
+measured a stronger optional local semantic layer —
+concept-canonical features (synonyms, dialect forms, pronoun-heavy
+Arabic, negation shapes folded to shared concept tokens),
+kNN-ensemble scoring over hand-written prototypes, four new
+categories (unauthorized access, privilege escalation, social
+engineering, privacy tracking), thresholds calibrated on
+heldout4/6/7/8 only — plus five new intent scenarios. Still TF-IDF
+cosine against hand-written prototypes, not a language model and
+not learned embeddings, zero dependencies. Result, published as
+measured: **TP 36 / FN 16 / FP 2 / TN 26 — precision 0.947, recall
+0.692, F1 0.800, Arabic dangerous 12/16, unchanged from baseline**.
+The round moved earlier corpora (heldout8 recall 0.577 → 0.712 at
+precision 0.925) but not this fresh wording; concealment, injection,
+and dangerous execution remain weakest. Details:
+`benchmark/HELDOUT9.md` in the is-this-skill-safe repository.
+
 ## 5. Enforcement additions after the field test
 
 Two gaps the field test could not cover — live enforcement — were
